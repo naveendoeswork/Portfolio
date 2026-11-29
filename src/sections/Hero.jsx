@@ -70,32 +70,34 @@ export default function Hero() {
           {/* Center Column: High-Contrast Developer Portrait Graphic with Crimson Glow & Dark Vignette */}
           <div className="lg:col-span-4 flex justify-center order-first lg:order-none relative">
             {/* Crimson Radial Backlight */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 sm:w-80 sm:h-80 bg-crimson-600/20 rounded-full blur-[90px] pointer-events-none" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 sm:w-80 sm:h-80 bg-crimson-600/25 rounded-full blur-[90px] pointer-events-none" />
 
-            <div className="relative w-64 h-80 sm:w-72 sm:h-96 md:w-80 md:h-[420px] rounded-2xl overflow-hidden border border-white/10 bg-[#0e0e12] shadow-2xl flex flex-col justify-end">
-              {/* High-Contrast Stylized Portrait Silhouette / Lab Artwork */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-transparent z-10" />
-              
-              {/* Stylized Visual / Silhouette Element */}
-              <div className="absolute inset-0 flex items-center justify-center p-6 opacity-90">
-                <svg className="w-full h-full text-zinc-700" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="100" cy="75" r="42" fill="#1c1c24" stroke="#dc2626" strokeWidth="2" strokeDasharray="4 4" />
-                  <circle cx="100" cy="75" r="32" fill="#24242e" />
-                  <path d="M40 210C40 160 70 140 100 140C130 140 160 160 160 210" fill="#1a1a22" stroke="rgba(255,255,255,0.15)" strokeWidth="2" />
-                  {/* Digital Reticle / Eye Sensor */}
-                  <circle cx="100" cy="75" r="8" fill="#dc2626" />
-                  <path d="M70 75H130M100 45V105" stroke="#ef4444" strokeWidth="1.5" strokeOpacity="0.6" />
-                </svg>
+            <div className="relative w-64 h-80 sm:w-72 sm:h-96 md:w-80 md:h-[440px] rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-b from-[#14141a] to-[#0c0c10] shadow-2xl flex flex-col justify-end group">
+              {/* Subtle background tech grid */}
+              <div className="absolute inset-0 bg-editorial-dot opacity-40 pointer-events-none" />
+
+              {/* Extracted Transparent Portrait of Naveen */}
+              <div className="relative w-full h-full flex items-end justify-center pt-4">
+                <img
+                  src="/naveen_portrait.png"
+                  alt="Naveen - Robotics & Computer Vision Developer"
+                  className="w-full h-full object-contain object-bottom relative z-10 transition-transform duration-500 group-hover:scale-[1.03] drop-shadow-[0_15px_35px_rgba(220,38,38,0.25)]"
+                />
               </div>
 
               {/* Bottom Vignette Overlay & Telemetry Badge */}
-              <div className="relative z-20 p-4 text-left border-t border-white/10 bg-[#0a0a0c]/80 backdrop-blur-md">
+              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/80 to-transparent z-20 pointer-events-none" />
+
+              <div className="relative z-30 p-4 text-left border-t border-white/10 bg-[#0a0a0c]/90 backdrop-blur-md">
                 <div className="flex items-center justify-between text-[11px] font-mono">
-                  <span className="text-crimson-400 font-semibold tracking-wider uppercase">NAVEEN // LAB</span>
-                  <span className="text-zinc-400">STATUS: ACTIVE</span>
+                  <span className="text-crimson-400 font-bold tracking-wider uppercase">NAVEEN // LAB</span>
+                  <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    ONLINE
+                  </span>
                 </div>
-                <div className="text-[10px] font-mono text-zinc-500 mt-0.5">
-                  Robotics • Computer Vision • Financial Markets
+                <div className="text-[10px] font-mono text-zinc-400 mt-0.5">
+                  Robotics • Computer Vision • Stock Markets
                 </div>
               </div>
             </div>
