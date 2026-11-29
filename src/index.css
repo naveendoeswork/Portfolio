@@ -9,69 +9,57 @@
   }
   
   body {
-    background-color: #06090e;
-    color: #f1f5f9;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #0a0a0c;
+    color: #ededed;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     overflow-x: hidden;
   }
 
-  /* Custom scrollbar */
+  /* Custom sleek scrollbar */
   ::-webkit-scrollbar {
-    width: 7px;
+    width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #080b10;
+    background: #0a0a0c;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1e293b;
-    border-radius: 4px;
+    background: #27272a;
+    border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #06b6d4;
+    background: #b91c1c;
   }
 }
 
-/* Subtle tech grid background */
-.bg-grid-pattern {
-  background-size: 36px 36px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+/* Dark Editorial card surfaces */
+.editorial-card {
+  background: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.bg-dot-pattern {
-  background-size: 24px 24px;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-}
-
-/* Glass card styling */
-.glass-panel {
-  background: rgba(13, 17, 25, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.glass-panel-hover {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.glass-panel-hover:hover {
-  border-color: rgba(6, 182, 212, 0.28);
-  box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.08);
+.editorial-card:hover {
+  border-color: rgba(220, 38, 38, 0.35);
   transform: translateY(-2px);
 }
 
-/* Code block / Monospace accents */
-.font-mono-code {
-  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+.editorial-border {
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
-/* Radar pulse */
-@keyframes radar-sweep {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+/* Subtle dot and noise pattern */
+.bg-editorial-dot {
+  background-size: 28px 28px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 }
 
-.animate-radar {
-  animation: radar-sweep 8s linear infinite;
+/* Vignette mask */
+.vignette-radial {
+  mask-image: radial-gradient(circle at center, black 40%, transparent 85%);
+  -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 85%);
+}
+
+.vignette-bottom {
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
 }

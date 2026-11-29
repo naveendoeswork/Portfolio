@@ -25,3 +25,7 @@ dist-ssr
 
 # Java build artifacts
 *.class
+*.java
+
+# Other local apps
+nse-oi-app/
