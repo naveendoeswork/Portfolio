@@ -66,28 +66,3 @@
     transition-duration: 0.01ms !important;
   }
 }
-
-@media print {
-  body {
-    background: #ffffff !important;
-    color: #111827 !important;
-  }
-  .no-print {
-    display: none !important;
-  }
-  .print-resume {
-    position: static !important;
-    background: #ffffff !important;
-    color: #111827 !important;
-    border: none !important;
-    box-shadow: none !important;
-    max-height: none !important;
-    overflow: visible !important;
-    padding: 0 !important;
-  }
-  .print-resume * {
-    color: #111827 !important;
-    border-color: #d1d5db !important;
-    background: transparent !important;
-  }
-}

@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import { Mail, Copy, Check, MapPin, ArrowUpRight, FileText } from 'lucide-react';
+import { Mail, Copy, Check, MapPin, ArrowUpRight, FileText, Download, Printer } from 'lucide-react';
 import { Github, Linkedin } from '../components/Icons';
 import { personalInfo } from '../data/portfolioData';
+import { getResumePdfUrl, printResumePdf } from '../components/ResumeModal';
 
 export default function Contact({ onOpenResume }) {
   const [copied, setCopied] = useState(false);
+  const resumePdfUrl = getResumePdfUrl();
 
   const handleCopyEmail = () => {
     if (navigator.clipboard?.writeText) {
@@ -34,21 +36,41 @@ export default function Contact({ onOpenResume }) {
               Looking for Robotics Software Engineering, Computer Vision, ROS 2, or Autonomous Systems internship and research opportunities. Let’s connect.
             </p>
 
-            {/* Availability & Resume Action */}
-            <div className="flex flex-wrap items-center gap-3">
+            {/* Availability & Resume PDF Actions */}
+            <div className="space-y-3">
               <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#141418] border border-white/10 text-xs font-mono text-zinc-200">
                 <span className="w-2 h-2 rounded-full bg-crimson-500" aria-hidden="true" />
                 <span>{personalInfo.availability}</span>
               </div>
 
-              <button
-                type="button"
-                onClick={onOpenResume}
-                className="inline-flex items-center gap-2 px-4 min-h-[38px] rounded-full bg-crimson-600 hover:bg-crimson-500 text-xs font-mono font-bold uppercase text-white transition-colors"
-              >
-                <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>View / Print Resume</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  className="inline-flex items-center gap-2 px-4 min-h-[42px] rounded-lg bg-crimson-600 hover:bg-crimson-500 text-xs font-mono font-bold uppercase text-white transition-colors"
+                >
+                  <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>View Resume</span>
+                </button>
+
+                <a
+                  href={resumePdfUrl}
+                  download={personalInfo.resume.downloadName}
+                  className="inline-flex items-center gap-2 px-4 min-h-[42px] rounded-lg bg-[#141418] hover:bg-[#1c1c24] border border-white/10 text-xs font-mono font-semibold uppercase text-zinc-200 hover:text-white transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5 text-crimson-400" aria-hidden="true" />
+                  <span>Download PDF</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => printResumePdf(onOpenResume)}
+                  className="inline-flex items-center gap-2 px-4 min-h-[42px] rounded-lg bg-[#141418] hover:bg-[#1c1c24] border border-white/10 text-xs font-mono font-semibold uppercase text-zinc-200 hover:text-white transition-colors"
+                >
+                  <Printer className="w-3.5 h-3.5 text-crimson-400" aria-hidden="true" />
+                  <span>Print Resume</span>
+                </button>
+              </div>
             </div>
 
             {/* Contact Rows */}

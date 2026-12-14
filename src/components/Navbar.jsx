@@ -49,7 +49,7 @@ export default function Navbar({ onOpenResume }) {
 
   return (
     <header
-      className={`no-print fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled
           ? 'py-3 bg-[#0a0a0c]/95 backdrop-blur-md border-b border-white/10 shadow-2xl'
           : 'py-4 bg-[#0a0a0c]/60 backdrop-blur-sm border-b border-white/5'

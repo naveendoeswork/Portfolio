@@ -8,7 +8,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="no-print py-10 border-t border-white/5 bg-[#060608] text-left">
+    <footer className="py-10 border-t border-white/5 bg-[#060608] text-left">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-3">
           <span className="font-display text-2xl text-white tracking-wider">

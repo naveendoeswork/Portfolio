@@ -23,7 +23,7 @@ export default function App() {
 
       <Navbar onOpenResume={() => setResumeOpen(true)} />
 
-      <main id="main-content" className="no-print">
+      <main id="main-content">
         <Hero onOpenResume={() => setResumeOpen(true)} />
         <About />
         <Projects />

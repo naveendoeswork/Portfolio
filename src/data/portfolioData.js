@@ -20,7 +20,11 @@ export const personalInfo = {
     githubUsername: "naveendoeswork",
     leetcodeRepo: "https://github.com/naveendoeswork/Leetcode",
     linkedin: "https://www.linkedin.com/in/naveen-parjapat-60a956377",
-    email: "prjapatnaveen37@gmail.com",
+    email: "naveendoeswork@gmail.com",
+  },
+  resume: {
+    fileName: "Naveen_Resume.pdf",
+    downloadName: "Naveen_Robotics_Resume.pdf",
   },
   highlights: [
     {
@@ -257,7 +261,6 @@ export const activitiesData = [
       "Mentoring fellow students and juniors on Arduino and ESP32 hardware prototyping and debugging.",
       "Guiding hands-on motor driver integration (L298N), sensor calibration, and chassis power wiring.",
       "Developing line follower robots and tuning PID control loops for stable cornering and error correction.",
-      "Conducting practical learning experiments in ROS 2 Humble to bridge embedded controllers with robotics software.",
     ],
   },
 ];

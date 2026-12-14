@@ -222,10 +222,16 @@ export default function Projects() {
                     <ExternalLink className="w-3 h-3 opacity-70" aria-hidden="true" />
                   </a>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-zinc-400">
-                    <Cpu className="w-3.5 h-3.5 text-zinc-500" aria-hidden="true" />
-                    <span>Physical Hardware Build</span>
-                  </span>
+                  <a
+                    href={personalInfo.socials.githubRepos}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3.5 min-h-[40px] rounded-lg text-xs font-mono text-zinc-300 hover:text-white bg-[#14141a] hover:bg-[#1e1e26] border border-white/10 transition-colors"
+                  >
+                    <Cpu className="w-3.5 h-3.5 text-crimson-400" aria-hidden="true" />
+                    <span>All GitHub Repos</span>
+                    <ExternalLink className="w-3 h-3 opacity-70" aria-hidden="true" />
+                  </a>
                 )}
               </div>
             </article>
@@ -268,7 +274,7 @@ export default function Projects() {
           aria-modal="true"
           aria-labelledby="project-modal-title"
           onClick={() => setSelectedProject(null)}
-          className="no-print fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm"
         >
           <div
             className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-white/15 bg-[#111114] p-6 sm:p-8 text-left shadow-2xl"
