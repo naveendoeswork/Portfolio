@@ -9,8 +9,8 @@ export default {
     extend: {
       colors: {
         dark: {
-          DEFAULT: '#0a0a0c',
-          bg: '#0a0a0c',
+          DEFAULT: '#0B0B0D',
+          bg: '#0B0B0D',
           surface: '#111114',
           card: '#131317',
           border: 'rgba(255, 255, 255, 0.08)',
@@ -22,7 +22,7 @@ export default {
           200: '#fecaca',
           300: '#fca5a5',
           400: '#f87171',
-          500: '#ef4444',
+          500: '#E63946',
           600: '#dc2626',
           700: '#b91c1c',
           800: '#991b1b',

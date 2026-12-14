@@ -13,7 +13,7 @@ export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0c] text-[#f4f4f5] relative selection:bg-crimson-600/30 selection:text-crimson-200">
+    <div className="min-h-screen bg-[#0B0B0D] text-[#f4f4f5] relative selection:bg-crimson-500/30 selection:text-crimson-200">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-crimson-600 focus:text-white focus:text-xs focus:font-mono"
