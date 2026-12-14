@@ -1,97 +1,86 @@
 import React from 'react';
-import SectionHeader from '../components/SectionHeader';
+import { Cpu, Compass, UserCheck } from 'lucide-react';
 import { aboutData, personalInfo } from '../data/portfolioData';
-import { Terminal, Cpu, Lightbulb, Compass, Code2, Sparkles, TrendingUp, Layers } from 'lucide-react';
 
 export default function About() {
   return (
-    <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 relative">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeader
-          tag="Identity & Philosophy"
-          title="About Me"
-          description="A college student learning by breaking things down and implementing real systems."
-        />
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Main Story & Narrative */}
+    <section id="about" className="py-20 sm:py-24 relative border-b border-white/5 bg-[#0a0a0c]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start text-left">
+          {/* Left Column: Engineering Focus */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="glass-panel rounded-2xl border border-white/10 p-6 sm:p-8 space-y-5 bg-[#0b0f17]/90 text-left">
-              <div className="flex items-center gap-2 pb-3 border-b border-white/5 text-xs font-mono text-cyan-400">
-                <Terminal className="w-4 h-4" />
-                <span>DEV_LOG: NAVEEN_PROFILE.MD</span>
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold tracking-widest uppercase text-crimson-400 mb-2">
+                <Cpu className="w-4 h-4" aria-hidden="true" />
+                <span>{aboutData.eyebrow}</span>
               </div>
-
-              {aboutData.narrative.map((paragraph, index) => (
-                <p key={index} className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  {paragraph}
-                </p>
-              ))}
-
-              <div className="pt-4 border-t border-white/5 flex flex-wrap gap-4 text-xs font-mono text-slate-400">
-                <div className="flex items-center gap-1.5 text-slate-300">
-                  <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                  <span>College Undergraduate</span>
-                </div>
-                <div className="flex items-center gap-1.5 text-slate-300">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                  <span>Hardware & Software Builder</span>
-                </div>
-                <div className="flex items-center gap-1.5 text-slate-300">
-                  <span className="w-2 h-2 rounded-full bg-amber-400" />
-                  <span>Market Analytics Enthusiast</span>
-                </div>
-              </div>
+              <h2 className="font-display text-4xl sm:text-5xl md:text-6xl text-white tracking-tight leading-none">
+                {aboutData.title}
+              </h2>
             </div>
 
-            {/* Core Stats / Honest Metrics */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {aboutData.stats.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="glass-panel rounded-xl border border-white/5 p-4 text-left bg-[#090d15]/80"
-                >
-                  <div className="text-[11px] font-mono uppercase text-slate-400 mb-1">{item.label}</div>
-                  <div className="text-sm font-semibold text-white tracking-tight">{item.value}</div>
-                </div>
+            <div className="space-y-4 text-zinc-300 text-sm sm:text-base leading-relaxed">
+              {aboutData.paragraphs.map((p, idx) => (
+                <p key={idx}>{p}</p>
               ))}
+            </div>
+
+            {/* Domain Interests Pills */}
+            <div className="pt-2">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-400 mb-3">
+                <Compass className="w-3.5 h-3.5 text-crimson-400" aria-hidden="true" />
+                <span>Primary Engineering Interests</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {aboutData.interests.map((interest, idx) => (
+                  <span
+                    key={idx}
+                    className="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#111114] border border-white/10 text-zinc-200"
+                  >
+                    {interest}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Guiding Principles */}
-          <div className="lg:col-span-5 space-y-4">
-            <div className="text-left mb-2">
-              <span className="text-xs font-mono uppercase tracking-wider text-cyan-400">
-                Core Mindset
-              </span>
-              <h3 className="text-lg font-bold text-white tracking-tight">
-                How I Approach Engineering
-              </h3>
-            </div>
-
-            <div className="space-y-3.5">
-              {aboutData.principles.map((principle, idx) => (
-                <div
-                  key={idx}
-                  className="glass-panel rounded-xl border border-white/5 p-5 text-left bg-[#0c1018]/90 hover:border-cyan-500/30 transition-colors"
-                >
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="w-6 h-6 rounded bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono flex items-center justify-center font-bold">
-                      0{idx + 1}
-                    </span>
-                    <h4 className="text-sm font-semibold text-white">{principle.title}</h4>
+          {/* Right Column: Recruiter Quick Profile Card */}
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-white/10 bg-[#111114] p-6 sm:p-7 space-y-5">
+              <div className="flex items-center justify-between pb-4 border-b border-white/10">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-lg bg-crimson-950/50 border border-crimson-600/30 flex items-center justify-center text-crimson-400">
+                    <UserCheck className="w-4 h-4" aria-hidden="true" />
                   </div>
-                  <p className="text-xs text-slate-400 leading-relaxed pl-8">
-                    {principle.desc}
-                  </p>
+                  <div>
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-white">
+                      Candidate Snapshot
+                    </h3>
+                    <p className="text-[11px] font-mono text-zinc-400">
+                      For Recruiters &amp; Research Labs
+                    </p>
+                  </div>
                 </div>
-              ))}
-            </div>
+                <span className="text-[11px] font-mono text-crimson-400 font-semibold">
+                  {personalInfo.name.toUpperCase()}
+                </span>
+              </div>
 
-            {/* Quick Terminal Quote */}
-            <div className="rounded-xl border border-white/5 bg-black/40 p-4 text-left font-mono text-xs text-slate-400">
-              <span className="text-cyan-400 font-bold">$ </span>
-              <span>"Don't just run the code. Understand every frame, interrupt, and memory address."</span>
+              <dl className="space-y-3 text-xs">
+                {aboutData.quickFacts.map((fact, idx) => (
+                  <div
+                    key={idx}
+                    className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 pb-3 border-b border-white/5 last:border-none last:pb-0"
+                  >
+                    <dt className="font-mono tracking-wider uppercase text-zinc-400">
+                      {fact.label}
+                    </dt>
+                    <dd className="font-semibold text-zinc-100 sm:text-right">
+                      {fact.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
         </div>

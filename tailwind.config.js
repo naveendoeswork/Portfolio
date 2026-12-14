@@ -31,10 +31,10 @@ export default {
         }
       },
       fontFamily: {
-        display: ['Bebas Neue', 'Anton', 'sans-serif'],
+        display: ['Bebas Neue', 'sans-serif'],
         script: ['Caveat', 'cursive'],
-        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
       },
       letterSpacing: {
         'tightest': '-0.04em',

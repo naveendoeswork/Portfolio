@@ -1,190 +1,298 @@
 /**
  * Portfolio Data Configuration for Naveen
- * Theme: Dark Editorial & Crimson Aesthetic
- * Focus: Robotics, Computer Vision, AI/ML, and Stock Market / Quantitative Analytics
+ * All technical claims, repositories, and affiliations are strictly verified.
  */
 
 export const personalInfo = {
   name: "Naveen",
-  heroDisplayWordmark: "PORTFOLIO",
+  heroDisplayWordmark: "ROBOTICS",
   greeting: "Hello, I'm",
-  role: "Robotics & Computer Vision Developer",
-  tagline: "Building at the intersection of Robotics × AI × Computer Vision",
-  bio: "College student driven by implementation-first engineering. Building practical hardware-software systems with ESP32 & Arduino, designing real-time vision pipelines with OpenCV, and developing data-driven trade journal & market analytics.",
-  availability: "AVAILABLE FOR PROJECTS & INTERNSHIPS",
-  location: "INDIA",
+  role: "Aspiring Robotics Software Engineer",
+  headline:
+    "Building Intelligent Robotic Systems Through Computer Vision, Perception & Software.",
+  educationSummary: "B.Tech CSE, DCRUST Murthal • Class of 2029",
+  bio: "Undergraduate Computer Science student focused on robotics software, real-time computer vision, and embedded control. I learn by implementing end-to-end systems—from camera calibration and OpenCV perception pipelines to microcontroller actuation and ROS 2 experiments.",
+  availability: "OPEN TO ROBOTICS & CV INTERNSHIPS",
+  location: "DCRUST Murthal, India",
   socials: {
-    github: "https://github.com/Naveen7075678?tab=repositories",
-    githubUsername: "Naveen7075678",
+    github: "https://github.com/naveendoeswork",
+    githubRepos: "https://github.com/naveendoeswork?tab=repositories",
+    githubUsername: "naveendoeswork",
+    leetcodeRepo: "https://github.com/naveendoeswork/Leetcode",
     linkedin: "https://www.linkedin.com/in/naveen-parjapat-60a956377",
     email: "prjapatnaveen37@gmail.com",
   },
-  metrics: [
-    { value: "05+", label: "PRACTICAL PROJECTS BUILT" },
-    { value: "04", label: "CORE DOMAINS EXPLORED" },
-    { value: "100%", label: "HANDS-ON & HARDWARE TESTED" }
-  ]
+  highlights: [
+    {
+      value: "2029",
+      label: "B.TECH CSE • DCRUST MURTHAL",
+    },
+    {
+      value: "ROS 2",
+      label: "HUMBLE • OPENCV • PYTHON",
+    },
+    {
+      value: "THINKBOT",
+      label: "ROBOTICS SOCIETY MENTOR",
+    },
+  ],
+};
+
+export const aboutData = {
+  eyebrow: "IDENTITY & ENGINEERING FOCUS",
+  title: "ABOUT ME",
+  paragraphs: [
+    "I am pursuing a B.Tech in Computer Science and Engineering at Deenbandhu Chhotu Ram University of Science and Technology (DCRUST), Murthal (graduating 2029), working toward a career as a Robotics Software Engineer.",
+    "My technical focus sits where software perception meets physical hardware: building OpenCV and ArUco-based localization pipelines, bridging camera processing to microcontrollers like Arduino and ESP32, implementing PID control loops, and developing practical fluency in ROS 2 Humble.",
+    "Alongside coursework, I mentor peers through Thinkbot Society at DCRUST on embedded prototyping, motor driver integration, and line-following robots while steadily strengthening my foundations in Python, C/Basic C++, Java, and problem-solving."
+  ],
+  interests: [
+    "Computer Vision & Perception",
+    "Autonomous Robotics",
+    "Motion Planning & Navigation",
+    "OpenCV & ArUco Localization",
+    "ROS 2 Humble",
+    "Embedded Systems",
+    "Robot Control Systems",
+  ],
+  quickFacts: [
+    { label: "DEGREE", value: "B.Tech Computer Science & Engineering" },
+    { label: "INSTITUTION", value: "DCRUST Murthal" },
+    { label: "GRADUATION", value: "2029 (Expected)" },
+    { label: "TARGET ROLES", value: "Robotics Software / CV Internships" },
+    { label: "SOCIETY", value: "Thinkbot Society, DCRUST (Mentor)" },
+  ],
 };
 
 export const selectedProjects = [
   {
     index: "01",
-    id: "trade-diary",
-    title: "TRADE DIARY",
-    category: "FINANCIAL MARKETS & ANALYTICS",
-    badge: "FINANCE & DATA",
-    status: "Completed",
-    shortDesc: "A dedicated trading journal and performance analytics system to log trades, calculate risk-to-reward ratios, track execution psychology, and analyze price action patterns.",
-    fullDesc: "Built out of a deep curiosity for stock market mechanics and quantitative strategies. Trade Diary serves as a structured trade log and analytical dashboard designed to record entries, exits, stop losses, position sizing, and risk-to-reward parameters. It helps review trades systematically, track statistical win rates, and eliminate psychological biases through data-backed market analysis.",
-    highlights: [
-      "Trade logging with entry, target, stop-loss, and risk-reward calculation",
-      "Analysis of price action setups and support/resistance zones",
-      "Win-rate, drawdown, and risk management evaluation",
-      "Clean quantitative tracking to improve trading discipline"
+    id: "aruco-vision-detection",
+    title: "ARUCO VISION DETECTION & 3D POSE CORE",
+    category: "COMPUTER VISION & ROBOT LOCALIZATION",
+    badge: "OPENCV + SOLVEPNP",
+    status: "Active Development",
+    shortDesc:
+      "Qt-free OpenCV vision core performing camera undistortion, DICT_4X4_100 ArUco marker detection, solvePnP 3D pose estimation, and target command generation.",
+    problem:
+      "Monocular robots need accurate 3D spatial position (x, y, z) and distance to a target marker without relying on expensive depth sensors or uncalibrated raw pixels.",
+    implementation:
+      "Built vision_core.py using OpenCV and NumPy. Loads intrinsic camera matrix and distortion coefficients from camera_calibration.npz to undistort frames (cv.undistort), detects DICT_4X4_100 markers via cv.aruco.ArucoDetector, runs cv.solvePnP on known 0.04 m marker geometry to compute 3D translation vectors and distance in centimeters, validates accuracy via cv.projectPoints reprojection error, and passes pose into RobotController to output a structured TelemetryData packet, CommandDecision, and HUD overlay.",
+    contribution:
+      "Authored vision_core.py, generated camera calibration parameters (camera_calibration.npz), implemented solvePnP pose & reprojection error calculation, and integrated the HUD status overlay.",
+    repoScopeNote:
+      "The public GitHub repository currently contains the vision core (vision_core.py) and camera calibration file (camera_calibration.npz); higher-level web dashboard streaming is not yet pushed in this repo.",
+    features: [
+      "Frame undistortion via stored camera_calibration.npz intrinsics",
+      "ArUco DICT_4X4_100 marker detection & target ID selection",
+      "3D translation (x_m, y_m, z_m) & distance_cm via cv.solvePnP",
+      "Reprojection error validation using cv.projectPoints",
+      "TelemetryData dataclass & HUD status pill (LOCK ID | Z | CMD)",
     ],
-    tech: ["Python", "Financial Markets", "Technical Analysis", "Risk Management", "Data Analytics"],
-    github: "https://github.com/Naveen7075678?tab=repositories",
-    visualType: "chart",
+    tech: ["Python", "OpenCV", "NumPy", "ArUco", "solvePnP", "Camera Calibration"],
+    github: "https://github.com/naveendoeswork/Aruco_Vision_Detection",
+    demo: null,
+    visualType: "aruco",
   },
   {
     index: "02",
-    id: "obstacle-bot-esp32",
-    title: "OBSTACLE AVOIDING & PHONE-CONTROLLED BOT",
-    category: "ROBOTICS & EMBEDDED SYSTEMS",
-    badge: "HARDWARE & ROBOTICS",
+    id: "hand-gesture-led-control",
+    title: "HAND GESTURE LED CONTROL",
+    category: "COMPUTER VISION & EMBEDDED HARDWARE",
+    badge: "MEDIAPIPE + ARDUINO",
     status: "Completed",
-    shortDesc: "A two-stage robotics project that began as an autonomous ultrasonic obstacle-avoiding bot, later upgraded into a phone-controlled rover powered by an ESP32 microcontroller.",
-    fullDesc: "Demonstrates iterative physical engineering. Originally engineered with an ultrasonic distance sensor on an Arduino platform paired with an L298N motor driver, scanning paths to navigate around barriers. Upgraded with an ESP32 microcontroller to add WiFi/Bluetooth wireless connectivity, enabling seamless real-time mobile app and web-based teleoperation.",
-    highlights: [
-      "Ultrasonic ping-echo time-of-flight distance calculation",
-      "Threshold-based collision avoidance state machine",
-      "ESP32 wireless telemetry and phone teleoperation interface",
-      "PWM-based motor speed control and directional switching",
-      "Power management and dual-supply chassis wiring"
+    shortDesc:
+      "Real-time hand landmark tracking using MediaPipe and OpenCV to control physical Arduino LED brightness over USB serial communication.",
+    problem:
+      "Raw pixel distance between fingertips varies drastically as a user moves closer to or farther from a webcam, making naive gesture-to-PWM mapping unstable.",
+    implementation:
+      "Captures webcam frames with OpenCV, converts BGR to RGB, and detects 21 hand landmarks using MediaPipe HandLandmarker. Computes Euclidean distance between Thumb Tip (#4) and Index Tip (#8), normalizes it by palm width (#5 Index MCP to #17 Pinky MCP) to obtain a scale-invariant relative distance, maps [0.2, 1.6] to 0–255 integer values, and transmits brightness commands over 9600-baud USB Serial (pyserial) to an Arduino running analogWrite() PWM on pin 9.",
+    contribution:
+      "Developed the Python MediaPipe landmark & normalization pipeline (LED BLINK/main.py), serial protocol, and Arduino PWM receiver firmware (LED_BLINK/arduino.ino).",
+    features: [
+      "21-point hand landmark detection via MediaPipe HandLandmarker",
+      "Palm-size normalization for camera-distance invariance",
+      "Linear mapping of relative finger distance to 0–255 PWM",
+      "9600-baud USB Serial link from Python to Arduino analogWrite()",
+      "Real-time OpenCV landmark overlay on webcam feed",
     ],
-    tech: ["ESP32", "Arduino C++", "Ultrasonic Sensor", "L298N Driver", "DC Motors", "WiFi/BLE"],
-    github: "https://github.com/Naveen7075678?tab=repositories",
-    visualType: "robot",
+    tech: ["Python", "OpenCV", "MediaPipe", "PySerial", "Arduino (C)", "PWM"],
+    github: "https://github.com/naveendoeswork/Hand-Gesture-LED-Control",
+    demo: null,
+    visualType: "gesture",
   },
   {
     index: "03",
-    id: "color-object-detection",
+    id: "color-object-tracking",
     title: "REAL-TIME COLOR OBJECT DETECTION & TRACKING",
-    category: "COMPUTER VISION",
-    badge: "COMPUTER VISION",
+    category: "CLASSICAL COMPUTER VISION",
+    badge: "HSV + CONTOURS",
     status: "Completed",
-    shortDesc: "Real-time OpenCV computer vision pipeline isolating and tracking colored objects dynamically from a live webcam feed using HSV thresholding and contour moments.",
-    fullDesc: "Designed to handle changing ambient lighting conditions by translating frames into the HSV (Hue, Saturation, Value) color space. Uses inRange binary masking, morphological erosions/dilations to filter camera sensor noise, and extracts spatial centroids via image moments to draw real-time tracking bounding boxes and trajectory trails at 30+ FPS.",
-    highlights: [
-      "BGR to HSV transformation for lighting invariance",
-      "Dual-boundary mask generation with cv2.inRange",
-      "Morphological opening/closing for salt-and-pepper noise cleanup",
-      "Contour extraction, hierarchy filtering, and minimum enclosing circle",
-      "Centroid calculation via spatial moments (M10/M00, M01/M00)"
+    shortDesc:
+      "Interactive OpenCV pipeline that segments colored targets in HSV space, suppresses binary noise morphologically, and plots a 50-point movement trajectory.",
+    problem:
+      "Fixed RGB thresholds fail under varying indoor lighting and produce fragmented masks from background clutter and camera sensor noise.",
+    implementation:
+      "Converts live webcam BGR frames into HSV color space and exposes 6 real-time OpenCV trackbars (H/S/V min and max) for live cv.inRange thresholding. Applies Morphological Opening followed by Closing with a 3x3 rectangular kernel to remove isolated speckles and fill gaps, extracts external contours (cv.RETR_EXTERNAL), filters contours below MIN_AREA = 500, draws a bounding box and center marker on the largest valid contour, and renders a trailing 50-point motion path.",
+    contribution:
+      "Implemented the complete OpenCV HSV segmentation, morphological cleanup, contour filtering, and trajectory tracking script in main.py along with documentation.",
+    features: [
+      "Live 6-channel HSV threshold tuning via OpenCV trackbars",
+      "Morphological Opening & Closing (3x3 rectangular kernel)",
+      "External contour extraction & MIN_AREA = 500 noise filtering",
+      "Largest-contour bounding box & center-point localization",
+      "Rolling 50-point real-time trajectory visualization",
     ],
-    tech: ["Python", "OpenCV", "HSV Color Space", "Contour Detection", "Morphology", "Centroids"],
-    github: "https://github.com/Naveen7075678?tab=repositories",
+    tech: ["Python", "OpenCV", "HSV Color Space", "Morphological Ops", "Contours"],
+    github: "https://github.com/naveendoeswork/Initial_Color_Object_Tracking_using_OpenCV",
+    demo: null,
     visualType: "vision",
   },
   {
     index: "04",
-    id: "brightness-control-opencv",
-    title: "GESTURE-BASED SCREEN BRIGHTNESS CONTROL",
-    category: "VISION & SYSTEM AUTOMATION",
-    badge: "HUMAN-COMPUTER INTERFACE",
-    status: "Completed",
-    shortDesc: "A touchless computer vision utility tracking webcam visual coordinates in real time to adjust monitor brightness levels without touching the keyboard.",
-    fullDesc: "Bridges computer vision algorithms directly with operating system display APIs. Captures webcam video, computes Euclidean distance between designated visual target points, applies linear interpolation (numpy.interp) to scale coordinates into screen brightness percentages, and uses smoothing filters to prevent visual flicker.",
-    highlights: [
-      "Video frame capture and real-time landmark tracking",
-      "Euclidean distance calculation between spatial target points",
-      "Linear interpolation mapping pixel distance to 0–100% brightness",
-      "Anti-flicker smoothing thresholds and debounce logic"
+    id: "autonomous-esp32-line-bot",
+    title: "PID LINE FOLLOWER, OBSTACLE & ESP32 ROVER",
+    category: "EMBEDDED ROBOTICS & CONTROL",
+    badge: "ARDUINO + ESP32 + PID",
+    status: "Hardware Build",
+    shortDesc:
+      "Hands-on mobile robot builds spanning ultrasonic obstacle avoidance, ESP32 wireless smartphone control, and PID-tuned IR line following via L298N motor drivers.",
+    problem:
+      "Bang-bang steering on low-cost differential-drive chassis causes severe oscillation on curves and jerky motor transitions.",
+    implementation:
+      "Assembled and wired differential-drive robot platforms combining Arduino and ESP32 microcontrollers with L298N H-bridge motor drivers. Implemented ultrasonic obstacle-avoidance logic, upgraded a chassis to ESP32 for wireless phone control, and tuned Proportional-Integral-Derivative (PID) error correction on IR sensor array readings for smoother line tracking.",
+    contribution:
+      "Designed hardware wiring, integrated L298N motor drivers and power rails, wrote embedded C/C++ control loops, and tuned PID constants on physical tracks.",
+    features: [
+      "L298N dual H-bridge PWM speed and direction control",
+      "PID control loop for smooth line-follower path correction",
+      "Ultrasonic distance sensing for obstacle avoidance",
+      "ESP32 wireless teleoperation upgrade for smartphone control",
     ],
-    tech: ["Python", "OpenCV", "Screen Brightness API", "Euclidean Geometry", "Linear Interpolation"],
-    github: "https://github.com/Naveen7075678?tab=repositories",
-    visualType: "brightness",
+    tech: ["Arduino", "ESP32", "C / Basic C++", "PID Control", "L298N", "Sensors"],
+    github: null,
+    demo: null,
+    visualType: "robot",
+  },
+];
+
+export const skillCategories = [
+  {
+    id: "languages",
+    title: "PROGRAMMING LANGUAGES",
+    items: [
+      { name: "Python", note: "Primary for CV & scripting" },
+      { name: "C", note: "Embedded & foundations" },
+      { name: "Basic C++", note: "Arduino / fundamentals" },
+      { name: "Java", note: "OOP & coursework" },
+    ],
   },
   {
-    index: "05",
-    id: "aruco-marker-detection",
-    title: "ARUCO MARKER DETECTION & POSE ESTIMATION",
-    category: "ROBOTICS & SPATIAL PERCEPTION",
-    badge: "IN PROGRESS",
-    status: "In Progress",
-    shortDesc: "Detecting synthetic ArUco fiducial markers in real time through webcam video feeds, decoding marker IDs and computing camera coordinate pose for robotic localization.",
-    fullDesc: "Currently developing a robust ArUco detection pipeline utilizing OpenCV's ArUco module. Reads camera frames, detects predefined synthetic square markers, decodes marker IDs against standard dictionaries (DICT_4X4, DICT_6X6), and estimates 3D rotation and translation vectors to determine spatial pose for robotic navigation and docking.",
-    highlights: [
-      "ArUco dictionary loading and synthetic marker detection",
-      "Sub-pixel corner refinement for precision tracking",
-      "Camera intrinsic matrix calibration concepts",
-      "Calculating rotation (rvec) and translation (tvec) vectors for 3D orientation"
+    id: "middleware",
+    title: "ROBOTICS MIDDLEWARE",
+    items: [
+      { name: "ROS 2 Humble", note: "Learning & experiments" },
+      { name: "Nodes, Topics & CLI", note: "Practical exploration" },
     ],
-    tech: ["Python", "OpenCV (cv2.aruco)", "Fiducial Markers", "Pose Estimation", "Camera Matrix"],
-    github: "https://github.com/Naveen7075678?tab=repositories",
-    visualType: "aruco",
-  }
+  },
+  {
+    id: "vision",
+    title: "COMPUTER VISION",
+    items: [
+      { name: "OpenCV", note: "Real-time pipelines" },
+      { name: "ArUco Detection", note: "DICT_4X4_100 markers" },
+      { name: "Camera Calibration", note: "Undistortion & intrinsics" },
+      { name: "solvePnP Pose", note: "3D position estimation" },
+      { name: "HSV & Contours", note: "Segmentation & tracking" },
+      { name: "MediaPipe", note: "21-point hand landmarks" },
+    ],
+  },
+  {
+    id: "embedded",
+    title: "EMBEDDED SYSTEMS & CONTROL",
+    items: [
+      { name: "Arduino", note: "PWM, Serial & sensors" },
+      { name: "ESP32", note: "Wireless robot control" },
+      { name: "PID Control", note: "Line follower tuning" },
+      { name: "L298N Motor Driver", note: "Differential drive" },
+      { name: "Ultrasonic & IR", note: "Distance & line sensing" },
+    ],
+  },
+  {
+    id: "libraries",
+    title: "LIBRARIES & FRAMEWORKS",
+    items: [
+      { name: "NumPy", note: "Matrices & camera math" },
+      { name: "PySerial", note: "Host-to-MCU UART link" },
+      { name: "MediaPipe Tasks", note: "HandLandmarker API" },
+    ],
+  },
+  {
+    id: "tools",
+    title: "DEVELOPMENT TOOLS",
+    items: [
+      { name: "Git", note: "Version control" },
+      { name: "GitHub", note: "Code hosting" },
+      { name: "VS Code", note: "Primary IDE" },
+      { name: "Linux (Ubuntu)", note: "ROS 2 & dev workflow" },
+    ],
+  },
 ];
 
 export const educationData = [
   {
-    degree: "UNDERGRADUATE DEGREE IN ENGINEERING",
-    institution: "Engineering College / University",
-    period: "CURRENT",
-    desc: "Foundational computer science, programming paradigms, and embedded computing systems."
+    degree: "B.TECH IN COMPUTER SCIENCE AND ENGINEERING",
+    institution: "Deenbandhu Chhotu Ram University of Science & Technology (DCRUST), Murthal",
+    period: "2025 – 2029 (EXPECTED)",
+    desc: "Core focus on Computer Science fundamentals, Object-Oriented Programming (Java), Data Structures & Algorithms, and applying software engineering to autonomous robotics.",
   },
-  {
-    degree: "CORE DATA STRUCTURES & ALGORITHMIC PRACTICE",
-    institution: "Self-Driven Implementations",
-    period: "ONGOING",
-    desc: "Rigorous practice of Linked Lists, Trees, Stacks, Queues, and algorithmic problem-solving in C/C++/Python."
-  },
-  {
-    degree: "PHYSICAL COMPUTING & COMPUTER VISION SPECIALIZATION",
-    institution: "Hardware & OpenCV Projects",
-    period: "PRACTICAL",
-    desc: "Hands-on implementation of ESP32 wireless rovers, sensor telemetry, and live camera pipelines."
-  }
 ];
 
-export const skillsList = [
-  "PYTHON", "C / C++", "JAVA", "OPENCV", "HSV TRACKING",
-  "CONTOUR DETECTION", "ARUCO MARKERS", "ARDUINO", "ESP32",
-  "L298N DRIVER", "ULTRASONIC SENSORS", "ROS2 (LEARNING)",
-  "DATA STRUCTURES", "STOCK MARKET MECHANICS", "TECHNICAL ANALYSIS",
-  "TRADE DIARY", "RISK MANAGEMENT", "GIT / GITHUB", "VS CODE", "LINUX"
+export const activitiesData = [
+  {
+    role: "ROBOTICS MENTOR & ACTIVE MEMBER",
+    organization: "Thinkbot Society, DCRUST Murthal",
+    period: "ONGOING",
+    points: [
+      "Mentoring fellow students and juniors on Arduino and ESP32 hardware prototyping and debugging.",
+      "Guiding hands-on motor driver integration (L298N), sensor calibration, and chassis power wiring.",
+      "Developing line follower robots and tuning PID control loops for stable cornering and error correction.",
+      "Conducting practical learning experiments in ROS 2 Humble to bridge embedded controllers with robotics software.",
+    ],
+  },
 ];
 
 export const workProcess = [
   {
     step: "01",
-    title: "DISCOVER",
-    desc: "Problem definition, sensor requirements, microcontroller constraints, and data input mapping."
+    title: "PROBLEM & CONSTRAINTS",
+    desc: "Define sensor physics, camera field-of-view, lighting limits, and actuator response requirements.",
   },
   {
     step: "02",
-    title: "ARCHITECT",
-    desc: "Designing the algorithm state machine, circuit schematics, and video frame processing pipeline."
+    title: "CALIBRATE & ARCHITECT",
+    desc: "Calibrate camera intrinsics, design state machines, and structure modular perception/control code.",
   },
   {
     step: "03",
-    title: "PROTOTYPE",
-    desc: "Rapid breadboard wiring, Python OpenCV testing, threshold calibration, and logic verification."
+    title: "PROTOTYPE & WIRE",
+    desc: "Build OpenCV/MediaPipe pipelines alongside breadboarded Arduino/ESP32 and L298N hardware.",
   },
   {
     step: "04",
-    title: "INTEGRATE",
-    desc: "Hardware-software coupling, ESP32 wireless telemetry, and noise filtering in dynamic environments."
+    title: "COUPLE & TUNE",
+    desc: "Connect vision output to microcontroller serial/PWM control and tune PID or threshold parameters.",
   },
   {
     step: "05",
-    title: "OPTIMIZE",
-    desc: "Real-world stress testing, latency reduction, anti-flicker debouncing, and continuous documentation."
-  }
+    title: "TEST & DOCUMENT",
+    desc: "Validate under real lighting and surface conditions, inspect errors, and document code on GitHub.",
+  },
 ];
 
 export const personalQuote = {
-  quote: "Don't just run code from tutorials. True engineering begins when you wire the sensors, handle real-world frame noise, and build systems from scratch.",
+  quote:
+    "True robotics engineering starts when software leaves the screen—when you calibrate a real lens, filter noisy sensor data, tune a PID loop, and watch code move physical hardware.",
   signature: "Naveen",
-  actionText: "BUILDING IN PUBLIC • OPEN TO COLLABORATION"
+  actionText: "DCRUST MURTHAL • B.TECH CSE 2029",
 };

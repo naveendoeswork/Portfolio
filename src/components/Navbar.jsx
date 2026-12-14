@@ -1,60 +1,139 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, FileText } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
-export default function Navbar() {
+const NAV_ITEMS = [
+  { label: 'About', href: '#about', id: 'about' },
+  { label: 'Projects', href: '#projects', id: 'projects' },
+  { label: 'Skills', href: '#skills', id: 'skills' },
+  { label: 'Experience', href: '#experience', id: 'experience' },
+  { label: 'Contact', href: '#contact', id: 'contact' },
+];
+
+export default function Navbar({ onOpenResume }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 24);
+
+      const scrollPos = window.scrollY + 140;
+      const sectionIds = ['hero', ...NAV_ITEMS.map((item) => item.id)];
+      let current = 'hero';
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
     };
+
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`no-print fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled
-          ? 'py-3 bg-[#0a0a0c]/90 backdrop-blur-md border-b border-white/10 shadow-2xl'
-          : 'py-5 bg-transparent border-b border-white/5'
+          ? 'py-3 bg-[#0a0a0c]/95 backdrop-blur-md border-b border-white/10 shadow-2xl'
+          : 'py-4 bg-[#0a0a0c]/60 backdrop-blur-sm border-b border-white/5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Left: Bold Monogram / Name */}
-          <a href="#hero" className="flex items-center gap-2 group">
-            <span className="font-display text-2xl sm:text-3xl tracking-wider text-white group-hover:text-crimson-400 transition-colors">
+        <div className="flex items-center justify-between gap-4">
+          {/* Brand Monogram */}
+          <a
+            href="#hero"
+            className="flex items-center gap-2 group py-1 shrink-0"
+            aria-label="Naveen - Back to top"
+          >
+            <span className="font-display text-2xl sm:text-3xl tracking-wider text-white group-hover:text-crimson-400 transition-colors leading-none">
               NAVEEN
             </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-crimson-500"></span>
+            <span className="w-1.5 h-1.5 rounded-full bg-crimson-500" aria-hidden="true" />
+            <span className="hidden lg:inline-block text-[11px] font-mono text-zinc-400 border-l border-white/10 pl-2.5 ml-1">
+              ROBOTICS // CV
+            </span>
           </a>
 
-          {/* Center Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-8 text-xs font-medium tracking-widest uppercase text-zinc-400">
-            <a href="#hero" className="hover:text-white transition-colors">Home</a>
-            <a href="#projects" className="hover:text-white transition-colors">Selected Projects</a>
-            <a href="#experience" className="hover:text-white transition-colors">Education & Process</a>
-            <a href="#contact" className="hover:text-white transition-colors">Contact</a>
+          {/* Desktop Navigation */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center space-x-6 lg:space-x-8 text-xs font-medium tracking-widest uppercase"
+          >
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`py-1.5 transition-colors relative ${
+                    isActive ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  {item.label}
+                  {isActive && (
+                    <span
+                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-crimson-500 rounded-full"
+                      aria-hidden="true"
+                    />
+                  )}
+                </a>
+              );
+            })}
           </nav>
 
-          {/* Right: Availability Status Badge */}
-          <div className="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141418] border border-white/10 text-[11px] font-mono tracking-wider text-zinc-300">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-crimson-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-crimson-500"></span>
-            </span>
-            <span>{personalInfo.availability}</span>
+          {/* Right Actions: Resume & Status */}
+          <div className="hidden md:flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#141418] hover:bg-[#1c1c24] border border-white/10 hover:border-crimson-500/40 text-xs font-mono tracking-wider uppercase text-zinc-200 hover:text-white transition-colors"
+            >
+              <FileText className="w-3.5 h-3.5 text-crimson-400" aria-hidden="true" />
+              <span>Resume</span>
+            </button>
+
+            <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#141418] border border-white/10 text-[11px] font-mono tracking-wider text-zinc-300">
+              <span className="w-2 h-2 rounded-full bg-crimson-500" aria-hidden="true" />
+              <span>{personalInfo.availability}</span>
+            </div>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex md:hidden">
+          {/* Mobile Controls */}
+          <div className="flex md:hidden items-center gap-2">
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle Navigation Menu"
-              className="p-2 rounded-lg bg-[#141418] border border-white/10 text-zinc-300 hover:text-white"
+              type="button"
+              onClick={onOpenResume}
+              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg bg-[#141418] border border-white/10 text-xs font-mono uppercase text-zinc-200"
+            >
+              <FileText className="w-3.5 h-3.5 text-crimson-400" aria-hidden="true" />
+              <span>Resume</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
+              className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-[#141418] border border-white/10 text-zinc-300 hover:text-white"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -64,40 +143,34 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#0c0c0f] border-b border-white/10 px-5 pt-4 pb-6 space-y-3 mt-3">
-          <div className="pb-3 border-b border-white/5 flex items-center justify-between text-xs font-mono text-zinc-400">
+        <nav
+          id="mobile-nav-drawer"
+          aria-label="Mobile navigation"
+          className="md:hidden bg-[#0c0c0f] border-b border-white/10 px-5 pt-4 pb-6 space-y-1 mt-2"
+        >
+          <div className="pb-3 mb-2 border-b border-white/10 flex items-center justify-between text-[11px] font-mono text-zinc-400">
             <span>STATUS</span>
             <span className="text-crimson-400 font-semibold">{personalInfo.availability}</span>
           </div>
-          <a
-            href="#hero"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-sm font-semibold tracking-wider uppercase text-zinc-300 hover:text-white"
-          >
-            Home
-          </a>
-          <a
-            href="#projects"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-sm font-semibold tracking-wider uppercase text-zinc-300 hover:text-white"
-          >
-            Selected Projects
-          </a>
-          <a
-            href="#experience"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-sm font-semibold tracking-wider uppercase text-zinc-300 hover:text-white"
-          >
-            Education & Process
-          </a>
-          <a
-            href="#contact"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-sm font-semibold tracking-wider uppercase text-zinc-300 hover:text-white"
-          >
-            Contact
-          </a>
-        </div>
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center justify-between px-3 min-h-[44px] rounded-lg text-sm font-semibold tracking-wider uppercase transition-colors ${
+                  isActive
+                    ? 'text-white bg-crimson-950/30 border border-crimson-600/30'
+                    : 'text-zinc-300 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <span>{item.label}</span>
+                {isActive && <span className="w-1.5 h-1.5 rounded-full bg-crimson-500" />}
+              </a>
+            );
+          })}
+        </nav>
       )}
     </header>
   );
