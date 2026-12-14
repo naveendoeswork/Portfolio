@@ -206,7 +206,10 @@ focus_areas:
 verified_repos:
   - Aruco_Vision_Detection
   - Hand-Gesture-LED-Control
-  - Initial_Color_Object_Tracking_using_OpenCV`}
+  - Initial_Color_Object_Tracking_using_OpenCV
+
+active_development:
+  - Vision-Based Navigation Bot`}
               </pre>
 
               <div className="mt-5 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-zinc-400">

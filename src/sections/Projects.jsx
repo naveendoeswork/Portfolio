@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Bot,
   Code2,
+  Compass,
   Cpu,
   Crosshair,
   ExternalLink,
@@ -14,6 +15,25 @@ import { Github } from '../components/Icons';
 import { personalInfo, selectedProjects } from '../data/portfolioData';
 
 function ProjectVisual({ project }) {
+  if (project.visualType === 'navigation') {
+    return (
+      <div className="w-full p-3.5 rounded-lg bg-[#08080a] border border-amber-500/20 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+        <div className="w-12 h-12 rounded-lg bg-amber-950/40 border border-amber-500/30 flex items-center justify-center text-amber-300 shrink-0">
+          <Compass className="w-5 h-5" aria-hidden="true" />
+        </div>
+        <div className="flex-1 min-w-[180px] text-[11px] font-mono space-y-1">
+          <div className="flex flex-wrap items-center justify-between gap-1 text-zinc-200 font-semibold">
+            <span>Camera Perception (OpenCV) → Closed-Loop Drive</span>
+            <span className="text-amber-300">ROS 2 Humble</span>
+          </div>
+          <div className="text-zinc-400">
+            Visual Path / Obstacle Detection → Navigation Commands → Embedded Motor Control
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (project.visualType === 'aruco') {
     return (
       <div className="w-full p-3.5 rounded-lg bg-[#08080a] border border-white/5 flex items-center justify-between gap-4">
@@ -126,12 +146,16 @@ export default function Projects() {
           </a>
         </div>
 
-        {/* 2-Column Balanced Grid */}
+        {/* 2-Column Balanced Grid with Featured Active Project Spanning Full Width */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {selectedProjects.map((project) => (
             <article
               key={project.id}
-              className="editorial-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between text-left"
+              className={`editorial-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between text-left ${
+                project.featured
+                  ? 'lg:col-span-2 border-amber-500/25 bg-gradient-to-br from-[#141316] via-[#111114] to-[#111114]'
+                  : ''
+              }`}
             >
               <div>
                 {/* Top Index & Status Row */}
@@ -146,14 +170,24 @@ export default function Projects() {
                   </div>
 
                   <span
-                    className={`text-[11px] font-mono px-2.5 py-0.5 rounded-full border ${
-                      project.status === 'Completed'
+                    className={`inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full border ${
+                      project.status === 'Active Development'
+                        ? 'bg-amber-950/50 text-amber-300 border-amber-500/35'
+                        : project.status === 'Completed'
                         ? 'bg-emerald-950/40 text-emerald-300 border-emerald-500/25'
-                        : project.status === 'Active Development'
-                        ? 'bg-crimson-950/40 text-crimson-300 border-crimson-500/30'
                         : 'bg-zinc-900 text-zinc-300 border-white/10'
                     }`}
                   >
+                    <span
+                      aria-hidden="true"
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        project.status === 'Active Development'
+                          ? 'bg-amber-400'
+                          : project.status === 'Completed'
+                          ? 'bg-emerald-400'
+                          : 'bg-zinc-400'
+                      }`}
+                    />
                     {project.status}
                   </span>
                 </div>
@@ -218,7 +252,7 @@ export default function Projects() {
                     className="inline-flex items-center gap-2 px-3.5 min-h-[40px] rounded-lg text-xs font-mono text-zinc-200 hover:text-white bg-[#18181f] hover:bg-[#22222c] border border-white/10 transition-colors"
                   >
                     <Github className="w-4 h-4" aria-hidden="true" />
-                    <span>Repository</span>
+                    <span>{project.githubLabel || 'Repository'}</span>
                     <ExternalLink className="w-3 h-3 opacity-70" aria-hidden="true" />
                   </a>
                 ) : (

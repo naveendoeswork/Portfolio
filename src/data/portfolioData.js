@@ -71,11 +71,39 @@ export const aboutData = {
 export const selectedProjects = [
   {
     index: "01",
+    id: "vision-based-navigation-bot",
+    title: "VISION-BASED NAVIGATION BOT",
+    category: "ROBOTICS SOFTWARE ENGINEERING • COMPUTER VISION • AUTONOMOUS NAVIGATION",
+    badge: "ACTIVE R&D • ROS 2 + OPENCV",
+    status: "Active Development",
+    featured: true,
+    shortDesc:
+      "Autonomous mobile robot navigation system leveraging real-time camera-based visual perception (OpenCV) and embedded motor control to detect paths/obstacles and execute closed-loop navigation commands.",
+    problem:
+      "Enabling a mobile robot platform to interpret visual scenes from a live camera stream, detect navigable paths and obstacles, and translate perception into reliable closed-loop wheel commands.",
+    implementation:
+      "Designing a modular perception-to-control architecture pairing Python and OpenCV visual processing with ROS 2 Humble messaging concepts and embedded motor actuation. Camera frames are analyzed to identify path/obstacle cues and output closed-loop directional commands to the drive controller.",
+    contribution:
+      "Architecting the OpenCV visual perception pipeline, ROS 2 Humble node/topic integration experiments, and closed-loop embedded motor control workflow.",
+    features: [
+      "Real-time camera-based path and obstacle detection with OpenCV",
+      "Closed-loop navigation command generation to embedded motor drive",
+      "Modular Python perception workflow integrated with ROS 2 Humble concepts",
+      "End-to-end robotics software integration from camera input to motion",
+    ],
+    tech: ["Python", "OpenCV", "ROS 2 Humble", "Embedded Control", "Computer Vision"],
+    github: "https://github.com/naveendoeswork?tab=repositories",
+    githubLabel: "Browse Repositories",
+    demo: null,
+    visualType: "navigation",
+  },
+  {
+    index: "02",
     id: "aruco-vision-detection",
     title: "ARUCO VISION DETECTION & 3D POSE CORE",
     category: "COMPUTER VISION & ROBOT LOCALIZATION",
     badge: "OPENCV + SOLVEPNP",
-    status: "Active Development",
+    status: "Completed",
     shortDesc:
       "Qt-free OpenCV vision core performing camera undistortion, DICT_4X4_100 ArUco marker detection, solvePnP 3D pose estimation, and target command generation.",
     problem:
@@ -99,7 +127,7 @@ export const selectedProjects = [
     visualType: "aruco",
   },
   {
-    index: "02",
+    index: "03",
     id: "hand-gesture-led-control",
     title: "HAND GESTURE LED CONTROL",
     category: "COMPUTER VISION & EMBEDDED HARDWARE",
@@ -126,7 +154,7 @@ export const selectedProjects = [
     visualType: "gesture",
   },
   {
-    index: "03",
+    index: "04",
     id: "color-object-tracking",
     title: "REAL-TIME COLOR OBJECT DETECTION & TRACKING",
     category: "CLASSICAL COMPUTER VISION",
@@ -153,12 +181,12 @@ export const selectedProjects = [
     visualType: "vision",
   },
   {
-    index: "04",
+    index: "05",
     id: "autonomous-esp32-line-bot",
     title: "PID LINE FOLLOWER, OBSTACLE & ESP32 ROVER",
     category: "EMBEDDED ROBOTICS & CONTROL",
     badge: "ARDUINO + ESP32 + PID",
-    status: "Hardware Build",
+    status: "Completed",
     shortDesc:
       "Hands-on mobile robot builds spanning ultrasonic obstacle avoidance, ESP32 wireless smartphone control, and PID-tuned IR line following via L298N motor drivers.",
     problem:
